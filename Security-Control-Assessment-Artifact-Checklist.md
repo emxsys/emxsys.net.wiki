@@ -23,3 +23,42 @@ Requested Artifact | Control | File Name | Notes/Feedback | L | M | H
 (21) Router Configuration (in text file format) | CM-02 |  |  | X | X | X
 (22) Interconnection Security Agreement (ISA), Memorandum of Understanding (MOU), Memorandum of Agreement, (MOA) or Access Agreements |CA-03, SA-09|  |  | X | X | X
 (23) System Rules of Behavior |PL-04|  |  | X | X | X
+
+24) Initial Privacy Threshold Analysis
+(IPTA), Privacy Impact
+Assessment (PIA)
+PL-05
+X X X
+25) Security Impact Analysis
+Template
+CM-04
+X X X
+26) Information System Recovery
+and Reconstitution
+Documentation
+CP-10
+X X X
+27) Incident Response Plan IR-08 X X X
+28) Maintenance Records MA-02 X X X
+29) Security Incident Reports (last 12
+months)
+IR-06
+X X X
+30) Security Assessment Artifact
+Checklist (this document)
+SA-05
+X X X
+31) Configuration Management Plan CM-09 X X
+32) Change Configuration Board
+(CCB) Template
+CM-03
+X X
+33) Developer Configuration
+Management
+SA-10
+X X
+34) Developer Security Testing SA-11 X X
+35) Penetration Test Report within
+365 days
+RA-05
+X
