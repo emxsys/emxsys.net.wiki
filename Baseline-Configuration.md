@@ -70,6 +70,7 @@ $ cd /tmp
 - Create tomcat.service file
 - Update service JAVA_HOME with JAVA location
 - Start Tomcat
+- Enable Tomcat service at startup
 ```bash
 $ sudo update-java-alternatives -l
 java-1.8.0-openjdk-amd64       1081       /usr/lib/jvm/java-1.8.0-openjdk-amd64
@@ -77,6 +78,8 @@ $ sudo nano /etc/systemd/system/tomcat.service
 $ sudo systemctl daemon-reload
 $ sudo systemctl start tomcat
 $ sudo systemctl status tomcat
+$ sudo systemctl enable tomcat
+
 ```
 ___Example: tomcat.service___ 
 ```properties
@@ -106,6 +109,7 @@ Restart=always
 [Install]
 WantedBy=multi-user.target
 ```
+
 
 ### Configure firewall to allow port 8080 (Tomcat)
 ```bash
