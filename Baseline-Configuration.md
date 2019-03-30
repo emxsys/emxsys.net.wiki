@@ -48,6 +48,9 @@ $ sudo apt-get install default-jdk
 - Download a Tomcat distribution to `/tmp`
 - Extract the distribution to `/opt/tomcat`
 - Adjust the permissions of `/opt/tomcat`
+
+See: [https://www.digitalocean.com/community/tutorials/install-tomcat-9-ubuntu-1804](https://www.digitalocean.com/community/tutorials/install-tomcat-9-ubuntu-1804)
+
 ```bash
 $ sudo groupadd tomcat
 $ sudo useradd -s /bin/false -g tomcat -d /opt/tomcat tomcat
@@ -117,7 +120,12 @@ $ sudo nano /opt/tomcat/webapps/host-manager/META-INF/context.xml
 $ sudo nano /opt/tomcat/conf/tomcat-users.xml
 $ sudo systemctl restart tomcat
 $ sudo systemctl status tomcat
-
+```
+_tomcat.users_
+```
+<tomcat-users . . .>
+    <user username="admin" password="password" roles="manager-gui,admin-gui"/>
+</tomcat-users>
 ```
 
 ## Apache Web Server
@@ -163,10 +171,17 @@ $ sudo certbot renew --dry-run
 ```
 
 ### Install Apache module for reverse proxy for Tomcat
+See: https://www.digitalocean.com/community/tutorials/how-to-encrypt-tomcat-8-connections-with-apache-or-nginx-on-ubuntu-16-04
 ```bash
 $ sudo apt-get update
 $ sudo apt-get install libapache2-mod-jk
 $ sudo nano /etc/libapache2-mod-jk/workers.properties 
+```
+```
+_/etc/libapache2-mod-jk/workers.properties_
+...
+workers.tomcat_home=/opt/tomcat
+...
 ```
 
 ### Adjust Apache virtual host to proxy with mod_jk
