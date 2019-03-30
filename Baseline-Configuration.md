@@ -177,8 +177,8 @@ $ sudo apt-get update
 $ sudo apt-get install libapache2-mod-jk
 $ sudo nano /etc/libapache2-mod-jk/workers.properties 
 ```
-```
 _/etc/libapache2-mod-jk/workers.properties_
+```
 ...
 workers.tomcat_home=/opt/tomcat
 ...
