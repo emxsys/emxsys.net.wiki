@@ -64,7 +64,8 @@ $ cd /tmp
 
 ### Update Tomcat service
 - Get location of JAVA 
-- Update service with JAVA location
+- Create tomcat.service file
+- Update service JAVA_HOME with JAVA location
 - Start Tomcat
 ```bash
 $ sudo update-java-alternatives -l
@@ -73,6 +74,34 @@ $ sudo nano /etc/systemd/system/tomcat.service
 $ sudo systemctl daemon-reload
 $ sudo systemctl start tomcat
 $ sudo systemctl status tomcat
+```
+___Example: tomcat.service___ 
+```properties
+[Unit]
+Description=Apache Tomcat Web Application Container
+After=network.target
+
+[Service]
+Type=forking
+
+Environment=JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk-amd64/jre
+Environment=CATALINA_PID=/opt/tomcat/temp/tomcat.pid
+Environment=CATALINA_HOME=/opt/tomcat
+Environment=CATALINA_BASE=/opt/tomcat
+Environment='CATALINA_OPTS=-Xms512M -Xmx1024M -server -XX:+UseParallelGC'
+Environment='JAVA_OPTS=-Djava.awt.headless=true -Djava.security.egd=file:/dev/./urandom'
+
+ExecStart=/opt/tomcat/bin/startup.sh
+ExecStop=/opt/tomcat/bin/shutdown.sh
+
+User=tomcat
+Group=tomcat
+UMask=0007
+RestartSec=10
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
 ```
 
 ### Configure firewall to allow port 8080 (Tomcat)
